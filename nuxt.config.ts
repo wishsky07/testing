@@ -52,6 +52,11 @@ export default defineNuxtConfig({
       tinymceApiKey : '',
     },
   },
+  nitro : {
+    externals : {
+      inline : [ 'sanitize-html', 'htmlparser2', 'domhandler', 'domutils', 'dom-serializer', 'domelementtype', 'entities' ],
+    },
+  },
   routeRules : {
     '/**' : {
       headers : {
