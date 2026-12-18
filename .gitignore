@@ -30,3 +30,6 @@ CLAUDE.md
 
 # 개발용 도구 (각자 컴퓨터에만)
 /tools/
+
+# Vercel 연결 정보
+.vercel
