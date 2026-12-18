@@ -1,0 +1,273 @@
+
+@function fig($px) {
+  @return calc(100cqw * #{$px} / 1920);
+}
+
+@function figThin($px) {
+  @return calc(100cqw * #{$px} / 360);
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+@mixin flex-right {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+@mixin flex-top {
+  display: flex;
+  align-items: start;
+}
+
+@mixin flex-middle {
+  display: flex;
+  align-items: center;
+}
+
+@mixin flex-end {
+  display: flex;
+  align-items: end;
+}
+
+@mixin text-start {
+  text-align: left;
+}
+
+@mixin text-center {
+  text-align: center;
+}
+
+@mixin text-end {
+  text-align: right;
+}
+
+
+@mixin mb($size) {
+  margin-bottom: $size;
+}
+
+@mixin mt($size) {
+  margin-top: $size;
+}
+
+@mixin me($size) {
+  margin-right: $size;
+}
+
+@mixin ms($size) {
+  margin-left: $size;
+}
+
+@mixin ps($size) {
+  padding-left: $size;
+}
+
+@mixin pe($size) {
+  padding-right: $size;
+}
+
+@mixin pt($size) {
+  padding-top: $size;
+}
+
+@mixin pb($size) {
+  padding-bottom: $size;
+}
+
+
+@mixin fs($size) {
+  font-size: $size;
+}
+
+@mixin fw($size) {
+  font-weight: $size;
+}
+
+@mixin radius($size) {
+  border-radius: $size;
+}
+
+@mixin lh($size) {
+  line-height: $size;
+}
+
+@mixin ls($size) {
+  letter-spacing: $size;
+}
+
+@mixin width($size) {
+  width: $size;
+}
+
+@mixin height($size) {
+  height: $size;
+}
+
+@mixin rg($size) {
+  row-gap: $size;
+}
+
+@mixin cp($size) {
+  column-gap: $size;
+}
+
+
+@mixin bt($size) {
+  border-top: $size;
+}
+
+@mixin bb($size) {
+  border-bottom: $size;
+}
+
+@mixin bs($size) {
+  border-left: $size;
+}
+
+
+@mixin be($size) {
+  border-right: $size;
+}
+
+@mixin container {
+  width:100%;
+  margin-right:auto;
+  margin-left:auto;
+  --gutter-x : 1.5rem;
+  --gutter-y  : 0;
+  padding-right: calc(var(--gutter-x) * .5);
+  padding-left: calc(var(--gutter-x) * .5);
+}
+
+@mixin container-full {
+  width:100%;
+  margin-right:auto;
+  margin-left:auto;
+  --gutter-x : 1.5rem;
+  --gutter-y  : 0;
+  padding-right: calc(var(--gutter-x) * .5);
+  padding-left: calc(var(--gutter-x) * .5);
+}
+
+@mixin header-container {
+  width:100%;
+  margin-right:auto;
+  margin-left:auto;
+  --gutter-x : 2.2rem;
+  --gutter-y  : 0;
+  padding-right: calc(var(--gutter-x) * .5);
+  padding-left: calc(var(--gutter-x) * .5);
+  @include pt(20px);
+  @include pb(20px);
+}
+
+@mixin container-around {
+  width:100%;
+  margin-right:auto;
+  margin-left:auto;
+  --gutter-x : 13.75rem;
+  --gutter-y  : 0;
+  padding-right: calc(var(--gutter-x) * .5);
+  padding-left: calc(var(--gutter-x) * .5);
+}
+
+@mixin container-header {
+  width:100%;
+  margin-right:auto;
+  margin-left:auto;
+  --gutter-x : 3.75rem;
+  --gutter-y  : 0;
+  padding-right: calc(var(--gutter-x) * .5);
+  padding-left: calc(var(--gutter-x) * .5);
+}
+
+
+@mixin admin-container-full {
+  width:100%;
+  margin-right:auto;
+  margin-left:auto;
+  --gutter-x : 2.5rem;
+  --gutter-y  : 0;
+  padding-right: calc(var(--gutter-x) * .5);
+  padding-left: calc(var(--gutter-x) * .5);
+}
+
+@mixin line-ellipsis($lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: $lines;
+  -webkit-line-clamp: $lines;
+  word-wrap: break-word;
+}
+
+// 모바일(768px 이하) 분기 — useViewport 의 isMobile 분기점과 일치
+@mixin mobile {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (max-width: 1439px) {
+    @content;
+  }
+}
+
+@mixin pad {
+  @media (max-width: 1199px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin phone {
+  @media (max-width: 480px) {
+    @content;
+  }
+}
+
+@mixin user-box($max: 1580px) {
+  width: min(#{$max}, calc(100% - 80px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@mixin card-shadow {
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 23.5px rgba(205, 219, 237, .7);
+}
+
+@mixin reset-button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}

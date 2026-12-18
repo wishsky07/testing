@@ -1,0 +1,52 @@
+@mixin range-util(
+  $prefix,
+  $prop,
+  $start,
+  $end,
+  $unit: px,
+  $negative: false
+) {
+  @for $i from $start through $end {
+
+    .#{$prefix}-#{$i} {
+      #{$prop}: #{$i}#{$unit};
+    }
+
+    @if $negative {
+      .#{$prefix}-n#{$i} {
+        #{$prop}: -#{$i}#{$unit};
+      }
+    }
+  }
+}
+
+
+/* margin */
+@include range-util('margin-bottom', 'margin-bottom', 0, 500, px);
+@include range-util('margin-top', 'margin-top', 0, 100, px);
+@include range-util('margin-left', 'margin-left', 0, 100, px);
+@include range-util('margin-right', 'margin-right', 0, 100, px);
+
+
+/* padding */
+@include range-util('padding-bottom', 'margin-bottom', 0, 500, px);
+@include range-util('padding-top', 'margin-top', 0, 100, px);
+@include range-util('padding-left', 'margin-left', 0, 100, px);
+@include range-util('padding-right', 'margin-right', 0, 100, px);
+
+/* font-size */
+@include range-util('font-size', 'font-size', 1, 100, px);
+
+/* line-height */
+@include range-util('line-height', 'line-height', 1, 100, px);
+
+/* radius */
+@include range-util('radius', 'border-radius', 1, 1000, px);
+
+/* letter-spacing */
+@include range-util('letter-spacing', 'letter-spacing', 1, 100, px, true);
+
+@include range-util('weight', 'font-weight', 1, 1000, '');
+
+@include range-util('w', 'width', 1, 9000, px);
+@include range-util('h', 'height', 1, 9000, px);

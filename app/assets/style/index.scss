@@ -1,0 +1,16 @@
+@use 'varibles';
+@use 'mixins';
+@use 'utilities';
+
+@layer antd-reset, tui, swiper, layout, page, userlayout, userpage, font, mobile, usermobile;
+
+@import 'ant-design-vue/dist/reset.css' layer(antd-reset);
+@import 'tui-calendar/dist/tui-calendar.css' layer(tui);
+@import 'swiper/swiper-bundle.css' layer(swiper);
+@import 'layout.scss' layer(layout);
+@import 'page.scss' layer(page);
+@import 'userlayout.scss' layer(userlayout);
+@import 'userpage.scss' layer(userpage);
+@import '../font/Pretendard/font.css' layer(font);
+@import 'mobile.scss' layer(mobile);
+@import 'usermobile.scss' layer(usermobile);

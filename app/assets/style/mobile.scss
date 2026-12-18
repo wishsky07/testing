@@ -1,0 +1,74 @@
+@use 'varibles' as *;
+@use 'mixins' as *;
+
+@media (max-width: 991px) {
+    .testing-admin-wrap {
+        & .testing-admin-header-box {
+            gap: 16px;
+        }
+
+        & .testing-admin-header-logo-sub,
+        & .testing-admin-header-util-text {
+            display: none;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .testing-admin-wrap {
+        & .testing-admin-header-box {
+            width: calc(100% - 32px);
+            flex-wrap: wrap;
+            height: auto;
+            padding-top: 10px;
+            row-gap: 0;
+        }
+
+        & .testing-admin-header-nav-box {
+            order: 3;
+            width: 100%;
+            height: 46px;
+            overflow-x: auto;
+        }
+
+        & .testing-admin-header-nav-link {
+            padding: 0 12px;
+            @include fs(15px);
+            white-space: nowrap;
+        }
+
+        & .testing-admin-content-box {
+            width: calc(100% - 32px);
+            padding: 24px 0 60px;
+        }
+    }
+
+    .testing-admin-pagehead-box {
+        & .testing-admin-pagehead-title {
+            @include fs(24px);
+        }
+
+        & .testing-admin-pagehead-button-box {
+            width: 100%;
+
+            & .testing-user-common-pill-button {
+                flex: 1;
+                padding: 0 12px;
+            }
+        }
+    }
+
+    .testing-admin-card-box {
+        padding: 18px 16px;
+
+        & .testing-admin-filter-search {
+            width: 100%;
+        }
+    }
+
+    .testing-admin-tile-row {
+        & .testing-admin-tile-value {
+            @include fs(22px);
+        }
+    }
+}

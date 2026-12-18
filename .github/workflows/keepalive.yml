@@ -1,0 +1,26 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Ping database via app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Touch database
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "SITE_URL repository variable is not set. Skipping."
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" -m 30 "${SITE_URL%/}/api/v1/health")
+          echo "health endpoint responded: $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::Database check failed (http=$code). Check whether the Supabase project is paused."
+            exit 1
+          fi

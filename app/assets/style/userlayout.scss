@@ -1,0 +1,1246 @@
+@use 'varibles' as *;
+@use 'mixins' as *;
+
+.testing-user-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    & .testing-user-content-box {
+        flex: 1;
+    }
+}
+
+.testing-user-header-wrap {
+    position: relative;
+    z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid #E6ECF4;
+
+    & .testing-user-header-box {
+        @include user-box(1580px);
+        display: flex;
+        align-items: center;
+        height: 80px;
+    }
+
+    & .testing-user-header-logo-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: none;
+    }
+
+    & .testing-user-header-logo-text {
+        @include fs(24px);
+        @include fw(800);
+        color: $primary-color;
+        letter-spacing: -.03em;
+    }
+
+    & .testing-user-header-logo-sub {
+        @include fs(17px);
+        @include fw(500);
+        color: $text-sub;
+        margin-left: 4px;
+        padding-left: 14px;
+        border-left: 1px solid #D5DDE8;
+        line-height: 1;
+    }
+
+    & .testing-user-header-nav-box {
+        display: flex;
+        gap: 56px;
+        margin: 0 auto;
+    }
+
+    & .testing-user-header-nav-link {
+        position: relative;
+        @include fs(18px);
+        @include fw(700);
+        color: $text;
+        white-space: nowrap;
+
+        &:hover {
+            color: $point;
+        }
+    }
+
+    & .testing-user-header-nav-link-active {
+        color: $point;
+    }
+
+    & .testing-user-header-util-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-left: auto;
+        @include fs(16px);
+        color: #333;
+    }
+
+    & .testing-user-header-util-name {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        @include fw(600);
+        white-space: nowrap;
+    }
+
+    & .testing-user-header-util-admin,
+    & .testing-user-header-util-button {
+        @include reset-button;
+        display: inline-flex;
+        align-items: center;
+        height: 42px;
+        padding: 0 20px;
+        border: 1px solid $primary-color;
+        border-radius: 999px;
+        @include fs(15px);
+        @include fw(600);
+        color: $primary-color;
+        white-space: nowrap;
+
+        &:hover {
+            background: $sky;
+        }
+    }
+
+    & .testing-user-header-util-button {
+        border-color: $border;
+        color: #333;
+    }
+
+    & .testing-user-header-menu-button {
+        @include reset-button;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #EEF3FA;
+        display: grid;
+        place-items: center;
+        color: $primary-color;
+
+        &:hover {
+            background: #E2EBF7;
+        }
+    }
+}
+
+.testing-user-drawer-root {
+    & .testing-user-drawer-box {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    & .testing-user-drawer-name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 18px;
+        border-radius: 10px;
+        background: $sky;
+        @include fs(16px);
+        @include fw(600);
+        color: $primary-color;
+    }
+
+    & .testing-user-drawer-nav-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+    & .testing-user-drawer-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        border-bottom: 1px solid #EDF1F6;
+        @include fs(17px);
+        @include fw(600);
+        color: $text;
+    }
+
+    & .testing-user-drawer-nav-link-active {
+        color: $point;
+    }
+
+    & .testing-user-drawer-button-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    & .testing-user-drawer-button {
+        @include reset-button;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 16px;
+        border-radius: 10px;
+        border: 1px solid $line;
+        @include fs(15px);
+        @include fw(600);
+        color: #333;
+        text-align: left;
+    }
+}
+
+.testing-user-footer-wrap {
+    background: $footer-bg;
+    color: $footer-text;
+    padding: 56px 0 50px;
+
+    & .testing-user-footer-box {
+        @include user-box(1580px);
+    }
+
+    & .testing-user-footer-top-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    & .testing-user-footer-logo-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    & .testing-user-footer-logo-text {
+        @include fs(22px);
+        @include fw(800);
+        color: #fff;
+        letter-spacing: -.03em;
+    }
+
+    & .testing-user-footer-link-box {
+        display: flex;
+        gap: 30px;
+        @include fs(16px);
+        color: #E1E8F2;
+    }
+
+    & .testing-user-footer-link {
+        &:hover {
+            color: #fff;
+        }
+    }
+
+    & .testing-user-footer-info-text {
+        margin-top: 26px;
+        @include fs(15px);
+        line-height: 1.9;
+    }
+
+    & .testing-user-footer-copy-text {
+        margin-top: 16px;
+        @include fs(14px);
+        color: #8FA0BB;
+    }
+}
+
+.testing-user-footer-simple-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 76px;
+    background: $footer-bg;
+    color: $footer-text;
+    @include fs(14px);
+    letter-spacing: .02em;
+}
+
+.testing-user-subtop-wrap {
+    position: relative;
+    background: $sky;
+    padding-top: 44px;
+
+    & .testing-user-subtop-deco-box {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    & .testing-user-subtop-deco-image {
+        position: absolute;
+        right: -60px;
+        top: -30px;
+        width: 430px;
+        max-width: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+        mask-image: linear-gradient(90deg, transparent, #000 40%);
+        opacity: .95;
+    }
+
+    & .testing-user-subtop-box {
+        position: relative;
+        @include user-box(1400px);
+    }
+
+    & .testing-user-subtop-head-box {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        min-height: 150px;
+        padding-bottom: 20px;
+    }
+
+    & .testing-user-subtop-icon-image {
+        width: 84px;
+        height: 84px;
+        flex: none;
+    }
+
+    & .testing-user-subtop-text-box {
+        flex: 1;
+        min-width: 0;
+    }
+
+    & .testing-user-subtop-title {
+        @include fs(34px);
+        @include fw(700);
+        letter-spacing: -.03em;
+        color: $text;
+        line-height: 1.3;
+    }
+
+    & .testing-user-subtop-title-sub {
+        @include fs(17px);
+        @include fw(500);
+        color: $text-sub;
+        margin-left: 14px;
+        letter-spacing: -.02em;
+    }
+
+    & .testing-user-subtop-desc {
+        margin-top: 10px;
+        @include fs(17px);
+        color: $text-sub;
+        line-height: 1.6;
+    }
+
+    & .testing-user-subtop-side-box {
+        flex: none;
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.testing-user-common-eyebrow-text {
+    @include fs(19px);
+    @include fw(600);
+    letter-spacing: .14em;
+    color: $point;
+    text-transform: uppercase;
+}
+
+.testing-user-common-pill-button {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    @include fs(16px);
+    @include fw(700);
+    white-space: nowrap;
+    transition: filter .15s, background .15s;
+
+    &:disabled {
+        opacity: .5;
+    }
+}
+
+.testing-user-common-pill-button-main {
+    background: $button-grad;
+    color: #fff;
+    box-shadow: $shadow-button;
+
+    &:hover:not(:disabled) {
+        filter: brightness(1.12);
+        color: #fff;
+    }
+}
+
+.testing-user-common-pill-button-white {
+    background: #fff;
+    color: $text;
+    border: 1px solid $border;
+
+    &:hover:not(:disabled) {
+        background: $sky;
+        color: $text;
+    }
+}
+
+.testing-user-common-row-button {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid $border-2;
+    background: #fff;
+    @include fs(15px);
+    @include fw(600);
+    color: #333;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+        background: $sky;
+        color: #333;
+    }
+
+    &:disabled {
+        opacity: .5;
+    }
+}
+
+.testing-user-common-row-button-main {
+    background: $primary-color;
+    border-color: $primary-color;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+        background: $main2;
+        color: #fff;
+    }
+}
+
+.testing-user-common-row-button-navy {
+    border-color: $primary-color;
+    color: $primary-color;
+
+    &:hover:not(:disabled) {
+        color: $primary-color;
+    }
+}
+
+.testing-user-common-row-button-danger {
+    border-color: #F0C4C4;
+    color: $bad;
+
+    &:hover:not(:disabled) {
+        background: $bad-bg;
+        color: $bad;
+    }
+}
+
+.testing-user-common-row-icon-button {
+    @include reset-button;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    color: $muted;
+
+    &:hover {
+        background: $bad-bg;
+        color: $bad;
+    }
+}
+
+.testing-user-common-more-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 48px;
+    padding: 0 22px;
+    border: 1px solid $border;
+    border-radius: 999px;
+    background: #fff;
+    @include fs(17px);
+    @include fw(600);
+    color: #333;
+    white-space: nowrap;
+
+    &:hover {
+        background: $sky;
+        color: #333;
+    }
+}
+
+.testing-user-common-more-button-small {
+    height: 40px;
+    padding: 0 16px;
+    @include fs(15px);
+}
+
+.testing-user-common-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: $sky-2;
+    color: $main2;
+    @include fs(14px);
+    @include fw(600);
+    white-space: nowrap;
+}
+
+.testing-user-common-chip-gray {
+    background: #EFF1F4;
+    color: $text-sub;
+}
+
+.testing-user-common-chip-line {
+    background: #fff;
+    border: 1px solid #C9D6EA;
+    color: $point;
+}
+
+.testing-user-common-chip-good {
+    background: #E6F4EC;
+    color: #1F7A45;
+}
+
+.testing-user-common-progress-bar {
+    display: block;
+    height: 7px;
+    margin-top: 12px;
+    border-radius: 4px;
+    background: #E6ECF5;
+    overflow: hidden;
+
+    & i {
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+        background: $bar-grad;
+    }
+}
+
+.testing-user-common-loading-box {
+    display: grid;
+    place-items: center;
+    min-height: 50vh;
+}
+
+.testing-user-common-section-head-box {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 56px;
+}
+
+.testing-user-common-section-text-box {
+    min-width: 0;
+}
+
+.testing-user-common-section-title {
+    margin-top: 18px;
+    @include fs(44px);
+    @include fw(700);
+    letter-spacing: -.03em;
+    color: $text;
+    line-height: 1.3;
+}
+
+.testing-user-common-section-desc {
+    margin-top: 18px;
+    @include fs(18px);
+    line-height: 1.66;
+    color: $text-sub;
+}
+
+.testing-user-common-card-box {
+    height: 100%;
+    border-radius: 15px;
+    background: #fff;
+    border: 1px solid $line;
+    padding: 34px 36px;
+}
+
+.testing-user-common-card-head-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.testing-user-common-card-title {
+    @include fs(22px);
+    @include fw(700);
+    color: $text;
+}
+
+.testing-user-common-card-sub {
+    @include fs(14px);
+    color: $text-sub;
+}
+
+.testing-user-common-legend-box {
+    display: flex;
+    gap: 18px;
+    @include fs(14px);
+    color: $text-sub;
+}
+
+.testing-user-common-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    & i {
+        width: 22px;
+    }
+}
+
+.testing-user-common-legend-line {
+    border-top: 3px solid $primary-color;
+}
+
+.testing-user-common-legend-dash {
+    border-top: 2px dashed $primary-color;
+    opacity: .6;
+}
+
+.testing-user-common-legend-gray {
+    border-top: 2px dashed #9AA8BD;
+}
+
+.testing-user-common-tab-box {
+    display: flex;
+    gap: 8px;
+}
+
+.testing-user-common-tab-button {
+    @include reset-button;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #D3DCE9;
+    @include fs(17px);
+    @include fw(600);
+    color: $text-sub;
+    white-space: nowrap;
+
+    &:hover {
+        border-color: $primary-color;
+        color: $primary-color;
+    }
+}
+
+.testing-user-common-tab-button-active {
+    background: $primary-color;
+    border-color: $primary-color;
+    color: #fff;
+
+    &:hover {
+        color: #fff;
+    }
+}
+
+.testing-user-common-tab-count {
+    @include fs(14px);
+    opacity: .8;
+}
+
+.testing-user-common-chart-box {
+    margin-top: 24px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.testing-user-common-chart-svg {
+    display: block;
+}
+
+.testing-user-common-rate-list {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.testing-user-common-rate-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.testing-user-common-rate-head-box {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.testing-user-common-rate-name {
+    @include fs(16px);
+    color: #333;
+}
+
+.testing-user-common-rate-value {
+    @include fs(17px);
+    @include fw(700);
+    color: $primary-color;
+}
+
+.testing-user-common-rate-bar {
+    position: relative;
+    display: block;
+    height: 14px;
+    border-radius: 7px;
+    background: #E9EEF6;
+}
+
+.testing-user-common-rate-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    max-width: 100%;
+    border-radius: 7px;
+    background: $bar-grad;
+}
+
+.testing-user-common-rate-line {
+    position: absolute;
+    left: 40%;
+    top: -5px;
+    bottom: -5px;
+    border-left: 2px dashed #9AA8BD;
+}
+
+.testing-user-common-rate-count {
+    @include fs(13px);
+    color: $muted;
+}
+
+.testing-user-common-rate-item-low {
+    & .testing-user-common-rate-value {
+        color: $bad;
+    }
+
+    & .testing-user-common-rate-fill {
+        background: linear-gradient(90deg, #F08A8A, $bad);
+    }
+}
+
+.testing-user-common-exam-wrap {
+    & .testing-user-common-exam-list-box {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    & .testing-user-common-exam-row-box {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 150px 200px 110px 230px 130px 170px 150px;
+        align-items: center;
+        min-height: 66px;
+        padding: 10px 30px;
+        border-radius: 10px;
+        background: #fff;
+        @include fs(17px);
+        color: #333;
+        box-shadow: 0 1px 0 rgba(225, 232, 242, .6);
+    }
+
+    & .testing-user-common-exam-row-head {
+        min-height: 60px;
+        background: $row-head;
+        @include fs(16px);
+        @include fw(600);
+        color: #333;
+        box-shadow: none;
+    }
+
+    & .testing-user-common-exam-row-title {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        @include fw(600);
+        color: $text;
+        padding-right: 16px;
+    }
+
+    & .testing-user-common-exam-row-mobile {
+        display: none;
+    }
+
+    & .testing-user-common-exam-row-score {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    & .testing-user-common-exam-row-score-value {
+        @include fw(800);
+        color: $primary-color;
+        @include fs(19px);
+    }
+
+    & .testing-user-common-exam-row-none {
+        color: $muted;
+    }
+
+    & .testing-user-common-exam-row-state {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-right: 20px;
+
+        & .testing-user-common-progress-bar {
+            margin: 0;
+            height: 6px;
+        }
+    }
+
+    & .testing-user-common-exam-row-doing {
+        @include fs(15px);
+        @include fw(600);
+        color: $point;
+    }
+
+    & .testing-user-common-exam-row-action {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+
+    & .testing-user-common-exam-list-attempt {
+        & .testing-user-common-exam-row-box {
+            grid-template-columns: minmax(0, 1fr) 120px 120px 130px 200px 120px 170px 190px;
+        }
+    }
+
+    & .testing-user-common-all-button {
+        @include reset-button;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        height: 54px;
+        margin: 40px auto 0;
+        padding: 0 30px;
+        border-radius: 999px;
+        border: 1px solid $border-2;
+        background: #fff;
+        @include fs(17px);
+        @include fw(600);
+        color: #333;
+
+        &:hover {
+            background: $sky;
+        }
+    }
+}
+
+.testing-user-common-question-box {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    & .testing-user-common-question-body {
+        @include fs(19px);
+        @include fw(600);
+        line-height: 1.6;
+        color: $text;
+    }
+
+    & .testing-user-common-question-choice-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    & .testing-user-common-question-choice-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 56px;
+        padding: 12px 20px;
+        border: 1px solid #DCE4EF;
+        border-radius: 10px;
+        @include fs(17px);
+        line-height: 1.5;
+        color: $text;
+        background: #fff;
+    }
+
+    & .testing-user-common-question-choice-no {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid #B9C6D8;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        @include fs(14px);
+        @include fw(700);
+        color: $text-sub;
+    }
+
+    & .testing-user-common-question-choice-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    & .testing-user-common-question-choice-tag-box {
+        display: flex;
+        gap: 6px;
+        flex: none;
+    }
+
+    & .testing-user-common-question-choice-tag {
+        display: inline-flex;
+        align-items: center;
+        height: 26px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: $primary-color;
+        color: #fff;
+        font-style: normal;
+        @include fs(13px);
+        @include fw(700);
+    }
+
+    & .testing-user-common-question-choice-tag-mine {
+        background: #fff;
+        border: 1px solid $border;
+        color: #333;
+    }
+
+    & .testing-user-common-question-choice-answer {
+        border: 2px solid $primary-color;
+        padding: 11px 19px;
+        background: #F2F6FD;
+        @include fw(600);
+
+        & .testing-user-common-question-choice-no {
+            background: $primary-color;
+            border-color: $primary-color;
+            color: #fff;
+        }
+    }
+
+    & .testing-user-common-question-choice-wrong {
+        border: 2px solid #E9A5A5;
+        padding: 11px 19px;
+        background: $bad-bg;
+
+        & .testing-user-common-question-choice-no {
+            background: $bad;
+            border-color: $bad;
+            color: #fff;
+        }
+
+        & .testing-user-common-question-choice-tag-mine {
+            border-color: #E9A5A5;
+            color: $bad;
+        }
+    }
+
+    & .testing-user-common-question-short-box {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    & .testing-user-common-question-short-item {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        padding: 16px 20px;
+        border-radius: 10px;
+        border: 1px solid #DCE4EF;
+    }
+
+    & .testing-user-common-question-short-label {
+        @include fs(15px);
+        @include fw(700);
+        color: $primary-color;
+        padding-top: 2px;
+    }
+
+    & .testing-user-common-question-short-mine,
+    & .testing-user-common-question-short-answer {
+        margin: 0;
+        font-family: 'D2Coding', Consolas, 'Courier New', Pretendard, monospace;
+        @include fs(16px);
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-break: break-all;
+        color: $text;
+    }
+
+    & .testing-user-common-question-short-answer-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    & .testing-user-common-question-short-answer {
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: $sky;
+        color: $primary-color;
+        @include fw(600);
+    }
+
+    & .testing-user-common-question-short-none {
+        @include fs(15px);
+        color: $muted;
+    }
+
+    & .testing-user-common-question-explain-box,
+    & .testing-user-common-question-memo-box {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px 22px;
+        border-radius: 10px;
+        background: $bg;
+    }
+
+    & .testing-user-common-question-explain-title,
+    & .testing-user-common-question-memo-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        @include fs(16px);
+        @include fw(700);
+        color: $primary-color;
+    }
+
+    & .testing-user-common-question-explain-text {
+        @include fs(16px);
+        line-height: 1.7;
+        color: #333;
+        white-space: pre-wrap;
+    }
+
+    & .testing-user-common-question-explain-none {
+        @include fs(15px);
+        color: $muted;
+    }
+
+    & .testing-user-common-question-explain-source {
+        @include fs(13px);
+        color: $muted;
+    }
+
+    & .testing-user-common-question-memo-box {
+        background: #fff;
+        border: 1px dashed #C9D6EA;
+    }
+
+    & .testing-user-common-question-memo-button-box {
+        display: flex;
+        justify-content: flex-end;
+    }
+}
+
+.testing-user-common-question-body,
+.testing-user-solve-question-body {
+    & img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 14px 0;
+        border-radius: 6px;
+    }
+
+    & pre {
+        margin: 14px 0;
+        padding: 16px 18px;
+        border-radius: 10px;
+        background: #0F1B33;
+        color: #E7EEFA;
+        font-family: 'D2Coding', Consolas, 'Courier New', monospace;
+        @include fs(15px);
+        @include fw(500);
+        line-height: 1.65;
+        white-space: pre;
+        overflow-x: auto;
+        letter-spacing: 0;
+    }
+
+    & table {
+        margin: 14px 0;
+        border-collapse: collapse;
+        @include fs(15px);
+        @include fw(500);
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    & th,
+    & td {
+        padding: 8px 14px;
+        border: 1px solid #D5DEEA;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    & th {
+        background: $row-head;
+        @include fw(700);
+    }
+}
+
+.testing-user-start-modal {
+    & .testing-user-start-box {
+        padding: 10px 6px 4px;
+    }
+
+    & .testing-user-start-eyebrow {
+        @include fs(14px);
+    }
+
+    & .testing-user-start-title {
+        margin-top: 10px;
+        @include fs(26px);
+        @include fw(700);
+        letter-spacing: -.03em;
+        color: $text;
+    }
+
+    & .testing-user-start-desc {
+        margin-top: 10px;
+        @include fs(16px);
+        line-height: 1.6;
+        color: $text-sub;
+    }
+
+    & .testing-user-start-doing-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 22px;
+        padding: 18px 20px;
+        border-radius: 10px;
+        background: $sky;
+    }
+
+    & .testing-user-start-doing-text-box {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    & .testing-user-start-doing-title {
+        @include fs(16px);
+        @include fw(700);
+        color: $primary-color;
+    }
+
+    & .testing-user-start-doing-meta {
+        @include fs(14px);
+        color: $text-sub;
+    }
+
+    & .testing-user-start-mode-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    & .testing-user-start-mode-button {
+        @include reset-button;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 22px 22px 20px;
+        border-radius: 12px;
+        border: 1px solid #DCE4EF;
+        background: #fff;
+        text-align: left;
+
+        &:hover {
+            border-color: $point;
+        }
+    }
+
+    & .testing-user-start-mode-check {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1.5px solid #B9C6D8;
+        display: grid;
+        place-items: center;
+        color: transparent;
+    }
+
+    & .testing-user-start-mode-title {
+        @include fs(19px);
+        @include fw(700);
+        color: $text;
+    }
+
+    & .testing-user-start-mode-desc {
+        @include fs(14px);
+        line-height: 1.6;
+        color: $text-sub;
+    }
+
+    & .testing-user-start-mode-time {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+        @include fs(14px);
+        @include fw(600);
+        color: $point;
+    }
+
+    & .testing-user-start-mode-button-active {
+        border: 2px solid $primary-color;
+        padding: 21px 21px 19px;
+        background: #F2F6FD;
+
+        & .testing-user-start-mode-check {
+            background: $primary-color;
+            border-color: $primary-color;
+            color: #fff;
+            right: 15px;
+            top: 15px;
+        }
+    }
+
+    & .testing-user-start-warn-text {
+        margin-top: 14px;
+        @include fs(14px);
+        color: $warn;
+    }
+
+    & .testing-user-start-button-box {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 26px;
+    }
+}

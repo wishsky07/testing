@@ -1,0 +1,134 @@
+@use 'varibles' as *;
+@use 'mixins' as *;
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: Pretendard, sans-serif;
+    color: $text;
+    background: #fff;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+img {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid $point;
+    outline-offset: 2px;
+}
+
+.testing-admin-wrap {
+    min-height: 100vh;
+    background: $gray-bg;
+
+    & .testing-admin-header-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: $primary-color;
+        color: #fff;
+    }
+
+    & .testing-admin-header-box {
+        @include user-box(1580px);
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        height: 68px;
+    }
+
+    & .testing-admin-header-logo-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+    }
+
+    & .testing-admin-header-logo-text {
+        @include fs(20px);
+        @include fw(800);
+        letter-spacing: -.03em;
+    }
+
+    & .testing-admin-header-logo-sub {
+        @include fs(14px);
+        color: #AFC0DC;
+        padding-left: 12px;
+        border-left: 1px solid rgba(255, 255, 255, .2);
+        line-height: 1;
+    }
+
+    & .testing-admin-header-nav-box {
+        display: flex;
+        gap: 6px;
+        height: 100%;
+    }
+
+    & .testing-admin-header-nav-link {
+        display: flex;
+        align-items: center;
+        padding: 0 18px;
+        @include fs(16px);
+        @include fw(600);
+        color: #C9D6EC;
+        border-bottom: 3px solid transparent;
+        border-top: 3px solid transparent;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+
+    & .testing-admin-header-nav-link-active {
+        color: #fff;
+        border-bottom-color: #8DBBFF;
+    }
+
+    & .testing-admin-header-util-box {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+    }
+
+    & .testing-admin-header-util-link {
+        @include reset-button;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 999px;
+        @include fs(15px);
+        @include fw(600);
+        color: #E1E8F2;
+
+        &:hover {
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+        }
+    }
+
+    & .testing-admin-content-box {
+        @include user-box(1580px);
+        padding: 36px 0 80px;
+    }
+}

@@ -1,0 +1,32 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# AI 지침 / 내부 문서
+CLAUDE.md
+/doc/
+.mcp.json
+
+# 개발용 도구 (각자 컴퓨터에만)
+/tools/
